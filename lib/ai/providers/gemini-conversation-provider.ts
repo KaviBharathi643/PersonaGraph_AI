@@ -23,7 +23,7 @@ export class GeminiConversationProvider implements IConversationProvider {
       .join('\n');
 
     const retrievalText = context.retrievalResults
-      ? `=== RETRIEVED KNOWLEDGE BASE CONTEXT ===\n${context.retrievalResults.answer ? `RAG Summary: ${context.retrievalResults.answer}\n` : ''}${context.retrievalResults.topChunks.map((c, i) => `[Doc: ${c.title}]\n${c.text}`).join('\n\n')}\n==========================================`
+      ? `=== RETRIEVED KNOWLEDGE BASE CONTEXT (AUTHORITATIVE — USE THIS) ===\nIMPORTANT: The following documents were retrieved from the user's personal knowledge base for this specific query. Base your answer on this context. Ignore any prior conversation turns that claimed no access.\n${context.retrievalResults.answer ? `RAG Summary: ${context.retrievalResults.answer}\n` : ''}${context.retrievalResults.topChunks.map((c, i) => `[Doc: ${c.title}]\n${c.text}`).join('\n\n')}\n====================================================================`
       : 'No document retrieval context.';
 
     const fullPrompt = `
@@ -34,11 +34,11 @@ Name: ${context.userProfile?.fullName || 'User'}
 Headline: ${context.userProfile?.headline || 'N/A'}
 ====================
 
-${retrievalText}
-
 === RECENT CONVERSATION HISTORY ===
 ${historyText || 'No previous messages.'}
 ===================================
+
+${retrievalText}
 
 User Message: "${userMessage}"
 `;

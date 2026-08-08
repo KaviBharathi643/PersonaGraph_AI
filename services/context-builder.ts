@@ -25,11 +25,28 @@ export class ContextBuilder {
       // ignore profile load error fallback
     }
 
-    // 2. Format conversation history
-    const conversationHistory = historyMessages.map((m) => ({
-      role: m.role,
-      content: m.content,
-    }));
+    // 2. Format & sanitize conversation history
+    const REFUSAL_PATTERNS = [
+      'i currently do not have access',
+      'i do not have access',
+      'i don\'t have access',
+      'no document context available',
+      'please upload the document',
+      'i cannot find any',
+      'not present in the context',
+      'i don\'t have any information about',
+    ];
+
+    const conversationHistory = historyMessages
+      .map((m) => ({
+        role: m.role,
+        content: m.content,
+      }))
+      .filter((m) => {
+        if (m.role !== 'assistant') return true;
+        const lower = m.content.toLowerCase();
+        return !REFUSAL_PATTERNS.some((pattern) => lower.includes(pattern));
+      });
 
     // 3. Format retrieval results
     let retrievalResults;

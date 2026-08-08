@@ -107,14 +107,14 @@ export class ChatRepository {
         .from('chat_messages')
         .select('*')
         .eq('session_id', sessionId)
-        .order('created_at', { ascending: true })
+        .order('created_at', { ascending: false })
         .limit(limit);
 
       if (error) {
         throw new DatabaseError(`Failed to fetch session messages: ${error.message}`, error);
       }
 
-      return (data as ChatMessageRow[]) || [];
+      return ((data as ChatMessageRow[]) || []).reverse();
     } catch (err) {
       if (err instanceof DatabaseError) throw err;
       throw new DatabaseError('Unexpected error fetching session messages', err);
