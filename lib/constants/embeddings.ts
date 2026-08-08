@@ -1,0 +1,32 @@
+export const EMBEDDING_MODELS = {
+  GEMINI_TEXT_EMBEDDING_004: 'gemini-embedding-001',
+} as const;
+
+export const EMBEDDING_DIMENSION = 768;
+export const EMBEDDING_VERSION = '1.0.0';
+export const CHUNK_SCHEMA_VERSION = '1.0.0';
+
+export const CHUNKING_LIMITS = {
+  TARGET_CHUNK_TOKENS: 400,
+  CHUNK_OVERLAP_TOKENS: 50,
+  MAX_CHUNK_CHARACTERS: 1800,
+  MIN_CHUNK_CHARACTERS: 50,
+} as const;
+
+export const BATCH_CONFIG = {
+  CHUNK_BATCH_SIZE: 10,
+  EMBEDDING_BATCH_SIZE: 10,
+  DATABASE_BATCH_SIZE: 25,
+} as const;
+
+export const EMBEDDING_STATUS = {
+  CATEGORIZED: 'CATEGORIZED',
+  CHUNKING: 'CHUNKING',
+  EMBEDDING: 'EMBEDDING',
+  VALIDATING: 'VALIDATING',
+  SAVING: 'SAVING',
+  EMBEDDED: 'EMBEDDED',
+  FAILED: 'FAILED',
+} as const;
+
+export type EmbeddingStatus = keyof typeof EMBEDDING_STATUS;

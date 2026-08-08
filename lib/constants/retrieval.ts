@@ -1,0 +1,37 @@
+export const RETRIEVAL_STRATEGIES = {
+  STRUCTURED: 'STRUCTURED',
+  SEMANTIC: 'SEMANTIC',
+  HYBRID: 'HYBRID',
+} as const;
+
+export type RetrievalStrategyType = keyof typeof RETRIEVAL_STRATEGIES;
+
+export const CONFIDENCE_LEVELS = {
+  HIGH: 'HIGH',
+  MEDIUM: 'MEDIUM',
+  LOW: 'LOW',
+} as const;
+
+export type ConfidenceLevelType = keyof typeof CONFIDENCE_LEVELS;
+
+export const RERANK_WEIGHTS = {
+  VECTOR_SIMILARITY: 0.40,
+  RELATIONSHIP_STRENGTH: 0.20,
+  TIMELINE_IMPORTANCE: 0.20,
+  CATEGORY_MATCH: 0.10,
+  RECENCY_BONUS: 0.10,
+} as const;
+
+export const RETRIEVAL_VERSION = '1.0.0';
+export const RETRIEVAL_SCHEMA_VERSION = '1.0.0';
+
+export const RETRIEVAL_STATUS = {
+  IDLE: 'IDLE',
+  CLASSIFYING: 'CLASSIFYING',
+  PLANNING: 'PLANNING',
+  RETRIEVING: 'RETRIEVING',
+  RERANKING: 'RERANKING',
+  SYNTHESIZING: 'SYNTHESIZING',
+  COMPLETED: 'COMPLETED',
+  FAILED: 'FAILED',
+} as const;
